@@ -1,0 +1,6 @@
+*.logs
+*.zip
+*.jsonl
+*.log
+device-info.txt
+*.raucb

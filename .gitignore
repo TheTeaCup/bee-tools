@@ -1,0 +1,15 @@
+*.logs
+*.zip
+*.jsonl
+__pycache__/
+.wrangler/
+*.raucb
+/firmware-local/
+*.log
+device-info.txt
+*.ext4
+*.mender
+.env
+.env.*
+.dev.vars*
+node_modules/
