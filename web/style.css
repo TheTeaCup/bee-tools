@@ -1,17 +1,35 @@
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #101916;
+  --surface: #192622;
+  --ink: #edf6ee;
+  --muted: #afc4bb;
+  --link: #9fdec6;
+  --line: #344840;
+  --control: #273a33;
+  --positive: #84e5b1;
+  --positive-bg: #163f30;
+  --warning: #ffb685;
+  --amber-bg: #392f1d;
+  --amber-text: #ffe1a4;
+  --evidence-button: #23372f;
+  --amber-line: #635235;
+  --selected: #316756;
+}
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
-  background: #f6f6f0;
-  color: #172e28;
+  background: var(--page, #f6f6f0);
+  color: var(--ink, #172e28);
   font:
     16px/1.5 system-ui,
     sans-serif;
 }
 header {
-  background: #fffefb;
-  border-bottom: 1px solid #dedfd8;
+  background: var(--surface, #fffefb);
+  border-bottom: 1px solid var(--line, #dedfd8);
 }
 nav,
 strong,
@@ -47,7 +65,7 @@ p {
 }
 p {
   margin: 14px auto 26px;
-  color: #586760;
+  color: var(--muted, #586760);
 }
 button,
 input,
@@ -56,7 +74,7 @@ select {
   border: none;
   border-radius: 12px;
   padding: 12px;
-  background: white;
+  background: var(--surface, white);
   color: inherit;
   min-width: 0;
 }
@@ -67,9 +85,10 @@ button {
   background: transparent;
 }
 button:hover {
-  background: #edf0e8;
+  background: var(--control, #edf0e8);
 }
 .primary {
+  color: #172e28;
   background: #ffbf33;
   margin: auto auto 12px;
   width: min(100%, 320px);
@@ -81,7 +100,7 @@ button:hover {
 }
 small,
 footer {
-  color: #64716b;
+  color: var(--muted, #64716b);
   font-size: 13px;
 }
 footer {
@@ -92,11 +111,11 @@ footer {
 #more {
   margin: 16px auto 0;
   font-size: 15px;
-  color: #226454;
+  color: var(--link, #226454);
 }
 #notice {
   text-align: center;
-  color: #aa4024;
+  color: var(--warning, #aa4024);
 }
 h2 {
   font-size: 18px;
@@ -108,7 +127,7 @@ h2 {
   margin: 10px 0;
 }
 #health article {
-  background: #e5ede6;
+  background: var(--control, #e5ede6);
 }
 #tabs {
   justify-content: start;
@@ -116,7 +135,7 @@ h2 {
   margin: 20px 0 12px;
 }
 .active {
-  background: #18382f !important;
+  background: var(--selected, #18382f) !important;
   color: white;
 }
 #filters {
@@ -130,7 +149,7 @@ select {
 }
 details,
 article {
-  background: white;
+  background: var(--surface, white);
   padding: 14px;
   margin: 6px 0;
   border-radius: 12px;
@@ -150,7 +169,7 @@ pre {
   font-size: 13px;
 }
 .error {
-  color: #ae4021;
+  color: var(--warning, #ae4021);
 }
 [hidden] {
   display: none !important;
@@ -182,7 +201,7 @@ pre {
 }
 .firmware a {
   display: block;
-  color: #205949;
+  color: var(--link, #205949);
   font-weight: 650;
   padding: 12px 0;
 }
@@ -190,7 +209,7 @@ pre {
   padding: 0;
   margin: 0;
   border-radius: 0;
-  border-top: 1px solid #ddd;
+  border-top: 1px solid var(--line, #ddd);
 }
 .firmware summary {
   padding: 12px 0 4px;
@@ -199,7 +218,7 @@ pre {
 .firmware input {
   width: 100%;
   margin: 10px 0;
-  background: #f6f6f0;
+  background: var(--page, #f6f6f0);
 }
 .builds {
   max-height: 280px;
@@ -211,17 +230,17 @@ pre {
   display: flex;
   justify-content: space-between;
   padding: 7px 2px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--line, #eee);
 }
 .builds .match {
-  background: #fff1c7;
+  background: var(--amber-bg, #fff1c7);
   font-weight: bold;
 }
 body {
-  background: #f8f8f2;
+  background: var(--page, #f8f8f2);
 }
 #source {
-  color: #25594c;
+  color: var(--link, #25594c);
   font-size: 14px;
   font-weight: 650;
   text-decoration: none;
@@ -242,7 +261,7 @@ main:has(#home:not([hidden])) {
 .eyebrow {
   letter-spacing: 0.13em;
   font-size: 12px;
-  color: #356458;
+  color: var(--link, #356458);
   font-weight: 750;
   display: flex;
   align-items: center;
@@ -261,14 +280,14 @@ h1 {
   text-wrap: balance;
   line-height: 1.02;
   letter-spacing: -0.06em;
-  color: #153b32;
+  color: var(--ink, #153b32);
 }
 .intro p {
   margin: 22px 0 28px;
   font-size: 18px;
   line-height: 1.6;
   max-width: 440px;
-  color: #465f56;
+  color: var(--muted, #465f56);
 }
 .actions {
   display: flex;
@@ -286,7 +305,7 @@ h1 {
   padding: 14px 24px;
 }
 #demo {
-  color: #235d50;
+  color: var(--link, #235d50);
   font-size: 15px;
 }
 #demo span {
@@ -299,7 +318,7 @@ h1 {
 .preview {
   overflow: hidden;
   border-radius: 24px;
-  background: white;
+  background: var(--surface, white);
   box-shadow:
     0 18px 44px #203e3010,
     0 0 0 1px #193b3515;
@@ -333,11 +352,11 @@ h1 {
   font-size: 15px;
 }
 .metric + .metric {
-  border-top: 1px solid #ecf0ec;
+  border-top: 1px solid var(--line, #ecf0ec);
 }
 .metric svg {
   width: 20px;
-  stroke: #487264;
+  stroke: var(--link, #487264);
   fill: none;
   stroke-width: 2;
   stroke-linecap: round;
@@ -350,20 +369,20 @@ h1 {
 }
 .metric:nth-child(-n + 3) b,
 .metric:last-child b {
-  color: #126343;
-  background: #e2f5e9;
+  color: var(--positive, #126343);
+  background: var(--positive-bg, #e2f5e9);
   padding: 3px 10px;
   border-radius: 20px;
   font-size: 13px;
 }
 .metric:last-child b {
-  color: #934617;
-  background: #fff0da;
+  color: var(--warning, #934617);
+  background: var(--amber-bg, #fff0da);
 }
 .help {
   grid-column: 1/-1;
-  border-top: 1px solid #d7dfd9;
-  border-bottom: 1px solid #d7dfd9;
+  border-top: 1px solid var(--line, #d7dfd9);
+  border-bottom: 1px solid var(--line, #d7dfd9);
   margin-bottom: 28px;
 }
 .help details {
@@ -371,11 +390,11 @@ h1 {
   margin: 0;
   padding: 0 0 16px;
   border-radius: 0;
-  color: #53685e;
+  color: var(--muted, #53685e);
   font-size: 15px;
 }
 .help details + details {
-  border-top: 1px solid #d7dfd9;
+  border-top: 1px solid var(--line, #d7dfd9);
 }
 .help summary {
   display: flex;
@@ -383,7 +402,7 @@ h1 {
   align-items: center;
   padding-top: 16px;
   font-weight: 650;
-  color: #22483c;
+  color: var(--ink, #22483c);
   font-size: 16px;
 }
 .help summary::-webkit-details-marker {
@@ -454,7 +473,7 @@ h1 {
   }
 }
 .privacy {
-  color: #28624e;
+  color: var(--link, #28624e);
   font-size: 13px;
   font-weight: 600;
   margin-top: 5px;
@@ -470,7 +489,7 @@ main {
   margin-left: auto;
   margin-right: 12px;
   font-size: 14px;
-  color: #205949;
+  color: var(--link, #205949);
   font-weight: 650;
   text-decoration: none;
 }
@@ -480,13 +499,13 @@ main {
 }
 #close {
   font-size: 14px;
-  background: #e7ece5;
+  background: var(--control, #e7ece5);
   padding: 9px 14px;
 }
 #name,
 #stats {
   font-size: 13px;
-  color: #51685f;
+  color: var(--muted, #51685f);
   margin: 0;
   overflow-wrap: anywhere;
 }
@@ -501,8 +520,8 @@ main {
 .diagnostics article,
 #library,
 #resources > details {
-  background: white;
-  border: 1px solid #dfe5dc;
+  background: var(--surface, white);
+  border: 1px solid var(--line, #dfe5dc);
   border-radius: 18px;
   padding: 20px;
   margin: 0;
@@ -549,19 +568,19 @@ main {
   color: #ffdb85;
 }
 .good b {
-  color: #107552;
+  color: var(--positive, #107552);
 }
 .warn b {
-  color: #ab4b19;
+  color: var(--warning, #ab4b19);
 }
 button.tile:hover {
-  background: #fff3d7;
+  background: var(--amber-bg, #fff3d7);
 }
 .evidence {
-  background: #fff2d3;
+  background: var(--amber-bg, #fff2d3);
   padding: 14px 18px;
   border-radius: 14px;
-  color: #594518;
+  color: var(--amber-text, #594518);
 }
 .evidence details,
 .timeline details {
@@ -583,7 +602,7 @@ button.tile:hover {
   align-items: start;
 }
 #health .diagnostics article {
-  background: white;
+  background: var(--surface, white);
 }
 #health h3,
 #resources h3 {
@@ -616,7 +635,7 @@ button.tile:hover {
 }
 .change time {
   font-size: 12px;
-  color: #53695f;
+  color: var(--muted, #53695f);
 }
 .firmware details {
   margin-top: 10px;
@@ -626,7 +645,7 @@ button.tile:hover {
 }
 .logHead,
 #resources {
-  border-top: 1px solid #d7dfd9;
+  border-top: 1px solid var(--line, #d7dfd9);
   margin-top: 26px;
   padding-top: 22px;
   scroll-margin: 10px;
@@ -638,7 +657,7 @@ button.tile:hover {
 }
 #tabs {
   margin: 0;
-  background: #e8ede6;
+  background: var(--control, #e8ede6);
   border-radius: 13px;
 }
 #tabs button {
@@ -649,14 +668,14 @@ button.tile:hover {
   margin-top: 14px;
 }
 #filters > * {
-  border: 1px solid #dfe5dc;
+  border: 1px solid var(--line, #dfe5dc);
 }
 #rows {
   max-height: 65vh;
   overflow: auto;
 }
 #rows details {
-  border: 1px solid #e3e7de;
+  border: 1px solid var(--line, #e3e7de);
 }
 #resources {
   margin-bottom: 26px;
@@ -736,20 +755,20 @@ button.tile:hover {
   }
 }
 .evidence section {
-  border-top: 1px solid #e6d4ad;
+  border-top: 1px solid var(--amber-line, #e6d4ad);
   padding: 12px 0 4px;
   margin-top: 12px;
 }
 .evidence section button {
   display: inline-flex;
   padding: 8px 10px;
-  background: #fffaf0;
-  color: #205949;
+  background: var(--evidence-button, #fffaf0);
+  color: var(--link, #205949);
   margin: 8px 6px 0 0;
   font-size: 13px;
 }
 .evidence section button:hover {
-  background: white;
+  background: var(--surface, white);
   text-decoration: underline;
 }
 .mobileSource {
@@ -758,7 +777,7 @@ button.tile:hover {
 @media (max-width: 690px) {
   .mobileSource {
     display: block;
-    color: #205949;
+    color: var(--link, #205949);
     text-align: center;
     font-size: 14px;
   }
@@ -766,7 +785,7 @@ button.tile:hover {
 .privacy a,
 #resources a,
 footer a {
-  color: #205949;
+  color: var(--link, #205949);
 }
 #privacy {
   scroll-margin: 20px;
@@ -784,5 +803,62 @@ footer a {
 @media (max-width: 400px) {
   .reportHead h2 {
     font-size: 20px;
+  }
+}
+.themePicker {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.themePicker svg {
+  position: absolute;
+  left: 10px;
+  pointer-events: none;
+  width: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+#theme {
+  max-width: none;
+  padding: 9px 4px 9px 32px;
+  background: var(--control, #edf0e8);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+[data-theme='dark'] .art {
+  filter: brightness(0.78) saturate(0.85);
+}
+[data-theme='dark'] .preview {
+  outline: 1px solid var(--line);
+}
+@media (max-width: 520px) {
+  nav {
+    gap: 6px;
+  }
+  nav strong {
+    font-size: 18px;
+    gap: 6px;
+  }
+  .directoryLink {
+    margin-right: 2px;
+  }
+  #theme {
+    font-size: 13px;
+  }
+}
+@media (max-width: 375px) {
+  .themePicker svg {
+    display: none;
+  }
+  #theme {
+    padding-left: 5px;
+  }
+  nav strong svg {
+    width: 28px;
+  }
+  .directoryLink {
+    font-size: 12px;
   }
 }

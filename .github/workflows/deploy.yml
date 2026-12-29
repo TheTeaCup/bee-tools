@@ -36,7 +36,7 @@ jobs:
             echo "::error::Unexpected symbolic link in web/"
             exit 1
           fi
-          if find web -type f -print | grep -Eiv '^web/(\.assetsignore|_headers|LICENSE|index\.html|style\.css|road\.svg|(app|builds|dashboard|firmware|parse|uploads|umd/index)\.js)$'; then
+          if find web -type f -print | grep -Eiv '^web/(\.assetsignore|_headers|LICENSE|index\.html|style\.css|road\.svg|(app|builds|dashboard|firmware|parse|theme|uploads|umd/index)\.js)$'; then
             echo "::error::Unexpected file in web/. Review the deployment allowlist."
             exit 1
           fi

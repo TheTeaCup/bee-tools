@@ -3,6 +3,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Bee Tools · Explore your Bee dashcam logs</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
   <header>
     <nav>
@@ -23,6 +24,17 @@
         rel="noopener noreferrer"
         >GitHub ↗</a
       >
+      <label class="themePicker" title="Color theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z" />
+        </svg>
+        <select id="theme" aria-label="Color theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
     </nav>
   </header>
   <main>
@@ -134,7 +146,8 @@
         <p>
           Cloudflare serves the site and receives normal web requests, including your IP address.
           The analyzer reads your selected file in browser memory. It doesn’t send your archive to a
-          server, contact your camera, use analytics or save a copy in browser storage.
+          server, contact your camera, use analytics or save a copy in browser storage. If you
+          choose Light or Dark, only that preference is stored here. Choose System to clear it.
         </p>
         <p>
           Close the report to clear it from the page. Your original file stays on your device. Logs
