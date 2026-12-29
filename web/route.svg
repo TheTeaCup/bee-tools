@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 180" fill="none">
+  <defs>
+    <pattern id="blocks" width="66" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
+      <rect width="66" height="46" fill="#162e2c"/>
+      <path d="M0 0H66V46H0Z M33 0V46 M0 23H33 M33 15H66" stroke="#34514b" stroke-width="1.5"/>
+      <path d="M5 6H23M6 34H25M40 25H61M40 34H54" stroke="#223d38" stroke-width="5"/>
+    </pattern>
+    <pattern id="east" width="51" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+      <rect width="51" height="34" fill="#193532"/>
+      <path d="M0 0H51V34H0ZM20 0V34M20 17H51" stroke="#395650" stroke-width="1.5"/>
+    </pattern>
+    <path id="river" d="M294-15C242 25 296 48 250 72S223 128 187 151S154 164 125 199"/>
+    <path id="avenues" d="M-5 82L212-6M-4 158L157 93Q177 85 199 90L273 107L492 178M33-10L116 193M134-10L216 193M0 28L55 6M-6 123L306-3M74 190L182 146Q200 139 210 119L236 69Q246 49 266 44L370 11L490 50M329-10L267 190M456-12L391 188M280 55L488 123M345 190L410-10"/>
+    <path id="drive" d="M98 124L153 102Q159 100 157 94L150 77Q148 71 154 69L179 59Q185 57 187 63L194 81Q197 88 207 90L279 108Q285 110 287 104L298 69Q300 63 306 65L360 83Q367 85 369 79L378 52"/>
+  </defs>
+  <rect width="480" height="180" fill="url(#blocks)"/>
+  <path d="M275 0H480V180H150L206 138L237 84L279 54Z" fill="url(#east)"/>
+  <path d="M-1 4L31-8L57 54L0 78ZM78 18L121 0L132 29L89 46ZM351 134L393 148L382 181H337ZM425 27L471 42L459 79L414 64Z" fill="#285445"/>
+  <use href="#river" stroke="#30534e" stroke-width="35"/>
+  <use href="#river" stroke="#125062" stroke-width="27"/>
+  <use href="#river" stroke="#1d6270" stroke-width="20"/>
+  <g stroke-linejoin="round">
+    <use href="#avenues" stroke="#102423" stroke-width="7"/>
+    <use href="#avenues" stroke="#52716a" stroke-width="3.5"/>
+  </g>
+  <use href="#drive" stroke="#102522" stroke-width="10"/>
+  <use href="#drive" stroke="#ffbf33" stroke-width="5"/>
+  <circle cx="98" cy="124" r="10" fill="#122c29"/>
+  <circle cx="98" cy="124" r="6" fill="#193b35" stroke="#ffce57" stroke-width="4"/>
+  <circle cx="378" cy="52" r="32" fill="#ffbf33" opacity=".12"/>
+  <circle cx="378" cy="52" r="24" fill="#ffbf33" opacity=".2"/>
+  <circle cx="378" cy="52" r="17" fill="#ffbf33" stroke="#132f2b" stroke-width="3"/>
+  <path d="M378 42L386 60L378 56L370 60Z" transform="rotate(18 378 52)" fill="#112b26"/>
+</svg>

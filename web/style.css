@@ -325,7 +325,7 @@ h1 {
 }
 .art {
   height: clamp(135px, 13vw, 175px);
-  background: center/cover url(road.svg);
+  background: center/cover url(route.svg);
 }
 .report {
   padding: 20px 26px 12px;
@@ -826,9 +826,6 @@ footer a {
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-}
-[data-theme='dark'] .art {
-  filter: brightness(0.78) saturate(0.85);
 }
 [data-theme='dark'] .preview {
   outline: 1px solid var(--line);
