@@ -1,6 +1,6 @@
 # Bee Tools
 
-[Open Bee Tools](https://bee-logs.teacup.workers.dev) · [Deployment runs](https://github.com/TheTeaCup/bee-tools/actions/workflows/deploy.yml)
+[Open Bee Tools](https://bee-tools.teacup.workers.dev) · [Deployment runs](https://github.com/TheTeaCup/bee-tools/actions/workflows/deploy.yml)
 
 An independent browser-based viewer for Bee Maps dashcam archives. Open a
 .logs or .zip file to check connectivity, estimate the image backlog, inspect
@@ -25,7 +25,7 @@ Open the local URL printed by Wrangler. The static site needs no compilation.
 
 [GitHub Actions](.github/workflows/deploy.yml) checks the static file list and
 JavaScript syntax, runs a Wrangler dry run and deploys web/ to the existing
-bee-logs Worker on every push to main. A manual run on main is also available.
+bee-tools Worker on every push to main. A manual run on main is also available.
 
 Set these repository secrets under Settings → Secrets and variables → Actions.
 
