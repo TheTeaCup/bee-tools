@@ -40,7 +40,7 @@ jobs:
           test -s web/hardware.html
           test -s web/hardware.js
           test -s web/hardware.css
-          if find web -type f -print | grep -Eiv '^web/(\.assetsignore|_headers|LICENSE|index\.html|style\.css|hardware\.(html|css|js)|route\.svg|(app|builds|dashboard|firmware|parse|theme|uploads|umd/index)\.js)$'; then
+          if find web -type f -print | grep -Eiv '^web/(\.assetsignore|_headers|LICENSE|index\.html|style\.css|hardware\.(html|css|js)|route\.svg|favicon\.svg|bee\.png|(app|builds|dashboard|firmware|parse|theme|uploads|umd/index)\.js)$'; then
             echo "::error::Unexpected file in web/. Review the deployment allowlist."
             exit 1
           fi

@@ -11,12 +11,23 @@ if (!privateIP(camera) || (lan && !privateIP(lan))) {
   process.exit(1)
 }
 const assets = new Map(
-  ['index.html', 'player.js', 'player.css', '../web/style.css', '../web/theme.js'].map((file) => [
-    file.split('/').pop(),
-    readFileSync(new URL(file, import.meta.url)),
-  ]),
+  [
+    'index.html',
+    'player.js',
+    'player.css',
+    '../web/style.css',
+    '../web/theme.js',
+    '../web/favicon.svg',
+    '../web/bee.png',
+  ].map((file) => [file.split('/').pop(), readFileSync(new URL(file, import.meta.url))]),
 )
-const types = { html: 'text/html', js: 'text/javascript', css: 'text/css' }
+const types = {
+  html: 'text/html; charset=utf-8',
+  js: 'text/javascript; charset=utf-8',
+  css: 'text/css; charset=utf-8',
+  svg: 'image/svg+xml',
+  png: 'image/png',
+}
 const origin = 'http://' + camera + ':5000'
 const port = 8789
 let clips = new Set()
@@ -47,7 +58,7 @@ function start(host, prefix) {
         return fail(403)
       const path = req.url.slice(prefix.length) || 'index.html'
       if (assets.has(path)) {
-        res.setHeader('Content-Type', types[path.split('.').pop()] + '; charset=utf-8')
+        res.setHeader('Content-Type', types[path.split('.').pop()])
         return res.end(assets.get(path))
       }
       if (path === 'index.json') {
