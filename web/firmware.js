@@ -37,7 +37,8 @@ function firmwareReport(events) {
 function showFirmware(parent, events) {
   const { installed, target, checked, lteReportedAt } = firmwareReport(events)
   const panel = node(parent, 'article', '', 'firmware')
-  node(panel, 'h3', 'Bee firmware')
+  node(panel, 'h3', 'Bee firmware').id = 'firmwareTitle'
+  panel.setAttribute('aria-labelledby', 'firmwareTitle')
   const versions = node(panel, 'div', '', 'versions')
   for (const [label, value] of [
     ['Installed', installed],

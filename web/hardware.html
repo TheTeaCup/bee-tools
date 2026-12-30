@@ -49,14 +49,14 @@
     <section class="deck" aria-label="Camera explorer">
       <div class="drawing">
         <div class="legend">01 / Sensor layout <span>Illustration</span></div>
-        <div class="body">
+        <div class="body" role="group" aria-label="Select a camera lens">
           <button data-lens="left" aria-pressed="false"><i></i><span>Left</span></button>
           <button data-lens="color" aria-pressed="true"><i></i><span>Color</span></button>
           <button data-lens="right" aria-pressed="false"><i></i><span>Right</span></button>
         </div>
         <small>Select a lens to explore its role</small>
       </div>
-      <div class="reading" aria-live="polite">
+      <div class="reading" id="lensReading" aria-live="polite" aria-atomic="true">
         <div id="socket">CAM_A · Color</div>
         <h2 id="sensor">IMX412</h2>
         <b id="resolution">4K sensor mode</b>
@@ -106,7 +106,7 @@
       </select>
     </div>
     <p id="total" role="status"></p>
-    <div id="models"></div>
+    <div id="models" role="region" aria-label="Matching AI models" aria-describedby="total"></div>
     <details>
       <summary>How can models change between releases?</summary>
       <p>

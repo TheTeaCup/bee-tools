@@ -1,3 +1,7 @@
+#models h3 {
+  margin: 0;
+  font-size: inherit;
+}
 main {
   margin: 32px auto 68px;
 }

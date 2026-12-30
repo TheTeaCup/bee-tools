@@ -64,6 +64,8 @@ const catalog = [
 ]
 const search = document.getElementById('search')
 const region = document.getElementById('region')
+for (const control of [search, region]) control.setAttribute('aria-controls', 'models')
+for (const button of buttons) button.setAttribute('aria-controls', 'lensReading')
 function render() {
   const list = document.getElementById('models')
   list.replaceChildren()
@@ -73,8 +75,9 @@ function render() {
     if (region.value && region.value !== label) continue
     if (!(name + ' ' + description).toLowerCase().includes(q)) continue
     const row = document.createElement('article')
+    row.setAttribute('aria-label', name)
     for (const [tag, text] of [
-      ['b', name],
+      ['h3', name],
       ['small', label + ' · v' + version],
       ['div', description],
     ]) {

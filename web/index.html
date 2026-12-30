@@ -111,32 +111,34 @@
         </details>
       </div>
     </section>
-    <section id="viewer" hidden>
+    <div class="visuallyHidden" id="analysisStatus" role="status" aria-atomic="true"></div>
+    <section id="viewer" aria-labelledby="reportTitle" hidden>
       <div class="toolbar reportHead">
-        <h2 tabindex="-1">Bee dashboard</h2>
+        <h2 id="reportTitle" tabindex="-1" aria-describedby="stats">Bee dashboard</h2>
         <button id="close">Close report ×</button>
       </div>
       <div id="name"></div>
-      <div id="stats"></div>
+      <div id="stats" role="group" aria-label="Archive summary"></div>
       <div id="encodingWarning" role="status" hidden></div>
       <div id="health"></div>
       <div class="toolbar logHead">
-        <h2>Log explorer</h2>
+        <h2 id="logTitle">Log explorer</h2>
         <div class="toolbar" id="tabs" role="group" aria-label="Log view">
           <button>Events</button><button>Errors</button><button>Files</button>
         </div>
       </div>
-      <div id="filters">
+      <div id="filters" role="search" aria-labelledby="logTitle">
         <input
           type="search"
           placeholder="Search messages and JSON"
           id="query"
+          aria-controls="rows"
           aria-label="Search logs"
-        /><select aria-label="Filter by tag" id="tag"></select>
+        /><select aria-label="Filter by tag" id="tag" aria-controls="rows"></select>
       </div>
       <small id="results" role="status" aria-atomic="true"></small>
       <div id="rows" role="region" aria-label="Log results" tabindex="0"></div>
-      <button id="more">Show more</button>
+      <button id="more" aria-controls="rows" aria-describedby="results">Show more</button>
     </section>
     <section id="resources">
       <h2>Tools &amp; resources</h2>

@@ -41,8 +41,13 @@ function display(result, name, sample = false) {
     $('tag').add(new Option(tag, tag))
   showDashboard($('health'), data)
   switchTab(0)
-  document.querySelector('.reportHead h2').focus({ preventScroll: true })
+  $('reportTitle').focus({ preventScroll: true })
   window.scrollTo(0, 0)
+  $('analysisStatus').textContent =
+    (sample ? 'Sample report ready. ' : 'Analysis complete. ') +
+    data.errors.length.toLocaleString() +
+    ' tagged errors. ' +
+    $('encodingWarning').textContent
 }
 function switchTab(index) {
   tab = index
@@ -50,6 +55,7 @@ function switchTab(index) {
   buttons.forEach((b, i) => {
     b.classList.toggle('active', i === tab)
     b.setAttribute('aria-pressed', String(i === tab))
+    b.setAttribute('aria-controls', 'rows')
   })
   $('query').value = $('tag').value = ''
   $('tag').hidden = tab !== 0
@@ -102,6 +108,7 @@ function more() {
       const text = e.raw ?? e.text
       let start = 0
       const pre = node(item, 'pre', '')
+      pre.tabIndex = 0
       const next = node(item, 'button', 'Read next section')
       function page() {
         pre.textContent = text.slice(start, start + 30000)
@@ -109,11 +116,15 @@ function more() {
         start += 30000
         next.hidden = start >= text.length
       }
-      next.onclick = page
+      next.onclick = () => {
+        page()
+        pre.focus()
+      }
       page()
     }
   }
   $('more').hidden = end === list.length
+  $('more').textContent = 'Show more (' + Math.min(40, list.length - end) + ')'
   $('results').textContent =
     'Showing ' +
     end.toLocaleString() +
@@ -172,7 +183,10 @@ $('demo').onclick = () =>
 
 $('analyze').onclick = () => {
   if ($('viewer').hidden) $('file').click()
-  else window.scrollTo(0, 0)
+  else {
+    $('reportTitle').focus({ preventScroll: true })
+    window.scrollTo(0, 0)
+  }
 }
 buildCatalog($('library'))
 function openVideoGuide() {

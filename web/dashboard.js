@@ -18,11 +18,15 @@ function showDashboard(root, { events, errors }) {
       changes.push(network)
   }
   const grid = node(root, 'div', '', 'metrics')
+  grid.setAttribute('role', 'region')
+  grid.setAttribute('aria-label', 'Camera and upload summary')
   const icons = document.querySelectorAll('.preview .metric svg')
   function card(icon, title, value, caption, style = '') {
     const box = node(grid, icon === 3 ? 'button' : 'div', '', 'tile ' + style)
     const heading = node(box, 'span', title)
-    heading.prepend(icons[icon].cloneNode(true))
+    const glyph = icons[icon].cloneNode(true)
+    glyph.setAttribute('aria-hidden', 'true')
+    heading.prepend(glyph)
     node(box, 'b', value)
     node(box, 'small', caption)
     return box
@@ -67,12 +71,15 @@ function showDashboard(root, { events, errors }) {
     'View errors ↓',
     errors.length ? 'warn' : '',
   )
+  review.setAttribute('aria-controls', 'rows')
   review.onclick = () => {
     switchTab(1)
     buttons[1].focus({ preventScroll: true })
     document.querySelector('.logHead').scrollIntoView({ block: 'start' })
   }
   const note = node(root, 'div', '', 'evidence')
+  note.setAttribute('role', 'region')
+  note.setAttribute('aria-label', 'Analysis and supporting events')
   const explanation = activity
     ? 'Upload totals increased in Wi-Fi mode. The logs can’t confirm delivery of individual images.'
     : mode === 'app'
@@ -92,11 +99,13 @@ function showDashboard(root, { events, errors }) {
   )
   function explain(title, text, terms) {
     const section = node(details, 'section', '')
-    node(section, 'b', title)
+    node(section, 'h3', title)
     node(section, 'p', text)
     for (const [term, label] of terms) {
       if (term && !events.some((e) => e.raw.includes(term))) continue
       const link = node(section, 'button', label + ' ↗')
+      link.setAttribute('aria-label', label + ' — show matching log entries')
+      link.setAttribute('aria-controls', 'rows')
       link.onclick = () => {
         switchTab(term ? 0 : 1)
         if (term) {
@@ -181,7 +190,8 @@ function showDashboard(root, { events, errors }) {
   )
   const split = node(root, 'div', '', 'diagnostics')
   const timeline = node(split, 'article', '', 'timeline')
-  node(timeline, 'h3', 'Connection history')
+  node(timeline, 'h3', 'Connection history').id = 'connectionTitle'
+  timeline.setAttribute('aria-labelledby', 'connectionTitle')
   if (network) node(timeline, 'small', 'Last check · ' + network.time.slice(0, 19))
   else node(timeline, 'small', 'No connection checks found in this archive.')
   const poll = events.findLast(
