@@ -74,9 +74,13 @@ links, device IDs, location data and footage private.
 
 ## Local status and playback
 
-Use a browser on a trusted network that can reach your own camera. Replace
-`BEE_IP` in `http://BEE_IP:5000` with the address shown by your router,
-then append a path below. These requests go to the camera on your LAN.
+**From a phone:** Join the Bee’s own Wi-Fi hotspot and stay connected even
+if the phone reports no internet. While connected, open
+`http://192.168.0.10:5000/api/1/info` in your browser. The Bee normally
+uses `192.168.0.10` on its hotspot. You don't need a home network.
+
+**On home Wi-Fi:** Substitute the Bee’s address from your router for
+`192.168.0.10`. Use port 5000 and any path below.
 Keep port 5000 off the public internet. The test browser could play a clip
 without a login prompt, and HTTP traffic is unencrypted.
 

@@ -5,6 +5,8 @@ as LTE because the device marker contained uppercase `NONE`. The firmware
 trims whitespace and checks for lowercase `none` using a case-sensitive
 comparison. The trailing newline was harmless. Capitalization changed the result.
 
+We emailed Hivemapper about this issue.
+
 ## What we verified
 
 The owner backed up and verified the original `/data/lte_name` file,
@@ -24,8 +26,10 @@ tested that version on hardware or verified later releases.
 
 ## Check your Bee without changing it
 
-1. On a trusted network, open `http://BEE_IP:5000/api/1/info` using your
-   camera's address. Alternatively, search a saved Bee Maps archive for
+1. Connect your phone directly to the Bee’s Wi-Fi hotspot and open
+   `http://192.168.0.10:5000/api/1/info` in your browser. No home Wi-Fi
+   is needed. If both devices use your home network, substitute the camera’s
+   IP from your router. Alternatively, search a saved Bee Maps archive for
    `isWifiDevice` in [Bee Tools](https://bee-tools.teacup.workers.dev).
 2. Compare `isWifiDevice` with your known hardware model. An LTE-capable
    Bee can legitimately report `false` while using Wi-Fi. The separate
