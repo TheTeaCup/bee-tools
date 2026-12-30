@@ -6,6 +6,10 @@ An independent browser-based viewer for Bee Maps dashcam archives. Open a
 .logs or .zip file to check connectivity, estimate the image backlog, inspect
 firmware versions and search events. The sample uses fictional data.
 
+[Bee network and local API reference](docs/bee-network.md) lists hosts seen
+in camera and app logs, explains what the evidence shows, and covers local
+upload statistics and recording playback.
+
 ## Privacy
 
 The browser reads logs in memory using the bundled fflate 0.8.2 library
