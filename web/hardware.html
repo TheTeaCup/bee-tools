@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bee Tools · Hardware explorer</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css" /><link rel="stylesheet" href="hardware.css" />
+  <script defer src="hardware.js"></script>
+  <header>
+    <nav>
+      <strong
+        ><svg width="36" height="36" viewBox="0 0 36 36">
+          <rect width="36" height="36" rx="11" fill="#ffbe32" />
+          <g stroke="#192923" stroke-width="2.4" fill="none">
+            <path d="M15 16C4 16 8 4 14 10L18 16 22 10C28 4 32 16 21 16" />
+            <rect x="11" y="16" width="14" height="12" rx="6" />
+            <path d="M11 20H25M12 24H24" />
+          </g></svg
+        >Bee Tools</strong
+      ><a class="directoryLink" href="/#resources">Tools &amp; guides</a
+      ><a
+        href="https://github.com/TheTeaCup/bee-tools"
+        id="source"
+        target="_blank"
+        rel="noopener noreferrer"
+        >GitHub ↗</a
+      >
+      <label class="themePicker" title="Color theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z" />
+        </svg>
+        <select id="theme" aria-label="Color theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </nav>
+  </header>
+  <main>
+    <a href="/">← Back to Bee Tools</a>
+    <div class="eyebrow">Hardware explorer · Bee 9.2.77</div>
+    <h1>Inside the Bee</h1>
+    <p>
+      Explore the cameras and vision software inside one Wi-Fi Bee. These readings come from a
+      tested unit and its firmware. No connection to your camera is needed.
+    </p>
+    <section class="deck" aria-label="Camera explorer">
+      <div class="drawing">
+        <div class="legend">01 / Sensor layout <span>Illustration</span></div>
+        <div class="body">
+          <button data-lens="left" aria-pressed="false"><i></i><span>Left</span></button>
+          <button data-lens="color" aria-pressed="true"><i></i><span>Color</span></button>
+          <button data-lens="right" aria-pressed="false"><i></i><span>Right</span></button>
+        </div>
+        <small>Select a lens to explore its role</small>
+      </div>
+      <div class="reading" aria-live="polite">
+        <div id="socket">CAM_A · Color</div>
+        <h2 id="sensor">IMX412</h2>
+        <b id="resolution">4K sensor mode</b>
+        <p id="role">
+          Captures the color view of the road. The firmware sets a 4K input mode. Saved MP4 clips
+          may use a different resolution.
+        </p>
+      </div>
+    </section>
+    <section class="specs" aria-label="Hardware specifications">
+      <div>Processor<b>4 × Cortex-A53</b>700 MHz to 1.4 GHz</div>
+      <div>Platform<b>Intel Keem Bay</b>ARM64 · Linux 5.10.32</div>
+      <div>Usable memory<b>3.5 GiB</b>2 GiB swap</div>
+      <div>Internal storage<b>59.2 GiB eMMC</b>30 GB video limit</div>
+    </section>
+    <details>
+      <summary>How we identified the hardware</summary>
+      <p>
+        The device tree identifies board DR4602C-HM_R0M0E0 and platform intel,keembay-evm. Linux
+        lists three sensors. Each has nine video interfaces for configuration, raw data and
+        processed outputs. That explains the 27 video devices.
+      </p>
+      <p>
+        The vision processor has a management interface called vpumgr0. Its exact chip variant
+        remains unconfirmed. The camera ran Intel’s embedded Linux reference distribution, version
+        1.0 (Dunfell).
+      </p>
+    </details>
+    <div class="eyebrow">02 / On-device vision</div>
+    <h2>What can the Bee recognize?</h2>
+    <p>
+      Search the 18 model definitions bundled with firmware 9.2.77. Versions come from model
+      metadata. A file on disk doesn’t tell us whether a model ran, what it detected or what was
+      uploaded.
+    </p>
+    <div class="tools">
+      <input
+        type="search"
+        id="search"
+        aria-label="Search model names and examples"
+        placeholder="Try lane, face or speed"
+      /><select id="region" aria-label="Model region">
+        <option value="">All regions</option>
+        <option>US</option>
+        <option>EU</option>
+        <option>Unspecified</option>
+      </select>
+    </div>
+    <p id="total" role="status"></p>
+    <div id="models"></div>
+    <details>
+      <summary>How can models change between releases?</summary>
+      <p>
+        The loader compares model files in persistent storage with bundled versions. This Bee also
+        had copies of ObjectDetectionUS, highlandUs and laneDetection in its model directory under
+        /data. The bundle version shown here can differ from the active version.
+      </p>
+    </details>
+    <div class="eyebrow">03 / Storage</div>
+    <h2>Where do the recordings go?</h2>
+    <p>
+      The camera keeps internal video separately from mapping imagery. Its cleanup service monitors
+      a 30 GB video limit and an 8 GB limit for unprocessed mapping data. An optional USB drive has
+      its own cleanup rules.
+    </p>
+    <a href="/#video-library">Explore the video library →</a>
+    <p>
+      <a href="https://github.com/TheTeaCup/bee-tools/blob/main/docs/keem-bay.md"
+        >Evidence and verification steps on GitHub ↗</a
+      >
+    </p>
+  </main>
+</html>

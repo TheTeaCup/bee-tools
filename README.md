@@ -1,6 +1,6 @@
 # Bee Tools
 
-[Video library](library/README.md) · [Inside the Bee and Keem Bay](docs/keem-bay.md)
+[Hardware explorer](https://bee-tools.teacup.workers.dev/hardware) · [Video library](library/README.md) · [Inside the Bee and Keem Bay](docs/keem-bay.md)
 
 [Open Bee Tools](https://bee-tools.teacup.workers.dev) · [Deployment runs](https://github.com/TheTeaCup/bee-tools/actions/workflows/deploy.yml)
 

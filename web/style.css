@@ -1,3 +1,16 @@
+.hardwareLink {
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--positive-bg, #e3f1e7);
+  text-decoration: none;
+}
+.hardwareLink b {
+  display: block;
+  margin-bottom: 4px;
+}
+.hardwareLink:hover b {
+  text-decoration: underline;
+}
 .videoLink {
   display: block;
   margin-top: 14px;
