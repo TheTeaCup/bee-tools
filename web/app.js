@@ -156,6 +156,12 @@ $('analyze').onclick = () => {
   else window.scrollTo(0, 0)
 }
 buildCatalog($('library'))
+function openVideoGuide() {
+  if (location.hash === '#video-library') $('video-library').open = true
+}
+window.addEventListener('hashchange', openVideoGuide)
+document.querySelector('.videoLink').onclick = () => ($('video-library').open = true)
+openVideoGuide()
 for (const link of document.querySelectorAll('a[href="#privacy"]')) {
   link.onclick = () => ($('privacy').open = true)
 }

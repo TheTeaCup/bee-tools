@@ -64,6 +64,7 @@
           <button id="demo">Try sample report <span aria-hidden="true">→</span></button>
         </div>
         <small>.logs or .zip &nbsp;·&nbsp; Up to 30 MB</small>
+        <a class="videoLink" href="#video-library">▶ Browse recordings over Wi-Fi</a>
         <div class="privacy">
           Your logs stay on this device. <a href="#privacy">How it works</a>
         </div>
@@ -137,6 +138,36 @@
     </section>
     <section id="resources">
       <h2>Tools &amp; resources</h2>
+      <details id="video-library">
+        <summary>Video library · Watch recordings over Wi-Fi</summary>
+        <p>
+          Find a drive by date and time, play clips in sequence or save a recording. The local
+          player runs on a computer connected to your Bee’s network. Video stays on your network.
+        </p>
+        <ol>
+          <li>
+            Download
+            <a href="https://github.com/TheTeaCup/bee-tools/archive/refs/heads/main.zip"
+              >Bee Tools</a
+            >
+            and extract it on a computer with <a href="https://nodejs.org/">Node.js 22 or newer</a>.
+          </li>
+          <li>
+            In the extracted folder, run <code>node library/server.mjs BEE_IP</code> with your
+            camera’s local IP address in place of <code>BEE_IP</code>.
+          </li>
+          <li>
+            Keep the terminal open and
+            <a href="http://127.0.0.1:8789/" target="_blank" rel="noopener noreferrer"
+              >open the local player ↗</a
+            >
+            on that computer.
+          </li>
+        </ol>
+        <a href="https://github.com/TheTeaCup/bee-tools/blob/main/library/README.md"
+          >Phone setup and troubleshooting ↗</a
+        >
+      </details>
       <details id="privacy">
         <summary>Privacy &amp; independent verification</summary>
         <p>

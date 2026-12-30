@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Video library · Bee Tools</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="player.css" />
+    <script src="theme.js"></script>
+    <script defer src="player.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong><span class="badge">▶</span> Bee Tools</strong>
+        <select id="theme" aria-label="Theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </nav>
+    </header>
+    <main>
+      <div class="toolbar">
+        <div>
+          <div class="eyebrow">LOCAL WI-FI</div>
+          <h1>Video library</h1>
+        </div>
+        <button id="refresh">↻ Refresh</button>
+      </div>
+      <p id="status" role="status">Reading the recording index…</p>
+      <div id="library" hidden>
+        <section>
+          <div class="screen">
+            <video controls playsinline preload="none" aria-label="Dashcam recording"></video
+            ><button id="play">▶ Play clip</button>
+          </div>
+          <div class="pad">
+            <h2 id="title"></h2>
+            <div role="alert" id="error"></div>
+            <div class="toolbar controls">
+              <button id="prev">← Earlier</button><button id="next">Later →</button
+              ><a id="save" download>Save clip ↓</a>
+            </div>
+            <label><input id="auto" type="checkbox" /> Play next clip automatically</label>
+          </div>
+        </section>
+        <section class="pad">
+          <div class="filters">
+            <label>Recording date<select id="day"></select></label
+            ><label>Jump to<input id="time" type="time" /></label>
+          </div>
+          <div class="toolbar">
+            <h2 id="count"></h2>
+            <small>Local time</small>
+          </div>
+          <div id="list"></div>
+        </section>
+      </div>
+      <p>
+        <small
+          >Streamed from your Bee through this computer. Nothing is sent to Bee Tools online. Save
+          important clips before the camera rotates them out.</small
+        >
+      </p>
+    </main>
+  </body>
+</html>
