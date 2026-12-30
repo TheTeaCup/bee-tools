@@ -209,7 +209,7 @@
         <p>
           Your browser opens the archive locally. Bee Tools reads the camera’s connection checks,
           compares upload totals and counts frames in the last bundle inventory. Open a report and
-          select “How we got these numbers” to inspect the source entries.
+          select “How I got these numbers” to inspect the source entries.
         </p>
       </details>
       <details>
@@ -219,16 +219,26 @@
       </details>
       <div class="firmware" id="library"><h3>Firmware lookup</h3></div>
       <details>
-        <summary>Local API connection guide</summary>
+        <summary>Connect your phone directly to the Bee hotspot</summary>
         <p>
-          On your Bee’s own Wi-Fi, its usual address is
-          <code>http://192.168.0.10:5000/api/1/info</code>. On home Wi-Fi, replace the IP with your
-          Bee’s current address from the router. Both devices must be able to reach each other.
-          Guest networks can isolate clients.
+          No home Wi-Fi is needed. In your phone’s Wi-Fi settings, join your Bee’s own hotspot. Stay
+          connected even if your phone says the network has no internet. Then open the camera’s
+          device information in your browser.
         </p>
         <p>
-          Open the address in your browser to see device information. Bee Tools only reads saved
-          logs.
+          <a href="http://192.168.0.10:5000/api/1/info" target="_blank" rel="noopener noreferrer"
+            >Open Bee device info ↗</a
+          >
+          <br /><code>http://192.168.0.10:5000/api/1/info</code>
+        </p>
+        <p>
+          <b>192.168.0.10</b> is the Bee’s usual hotspot address. Only use this link while connected
+          to your Bee. The camera returns JSON with its firmware, model flag and upload mode. Keep
+          device identifiers private.
+        </p>
+        <p>
+          On home Wi-Fi, use the Bee’s current address from your router instead. Both devices must
+          be able to reach each other. Guest networks can isolate clients.
         </p>
       </details>
       <a class="mobileSource" href="https://github.com/TheTeaCup/bee-tools">Project on GitHub ↗</a>

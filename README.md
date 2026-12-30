@@ -11,7 +11,7 @@ recordings on your own network. No account is needed.
 1. Export a log archive from the Bee Maps app and save it to your device.
 2. Open [Bee Tools](https://bee-tools.teacup.workers.dev) and choose **Open my logs**.
    Select the original `.logs` or `.zip` file. No renaming or extraction is needed.
-3. Review the dashboard. Open **How we got these numbers** to jump to the
+3. Review the dashboard. Open **How I got these numbers** to jump to the
    supporting entries, or search **Events**, **Errors** and **Files**.
 
 Don't have an archive handy? **Try sample report** uses fictional data.
@@ -40,7 +40,7 @@ invalid UTF-8 and keeps their readable text. Only timestamped entries in
 | Tool | What you can do |
 | --- | --- |
 | [Local video library](library/README.md) | Browse internal clips by date, play them in sequence and save a copy. Requires a computer with Node.js and network access to your Bee. Phone access is optional. |
-| [Hardware explorer](https://bee-tools.teacup.workers.dev/hardware) | Explore the three camera sensors and search the AI models bundled with firmware 9.2.77. [Hardware notes](docs/keem-bay.md) explain how we verified them. |
+| [Hardware explorer](https://bee-tools.teacup.workers.dev/hardware) | Explore the three camera sensors and search the AI models bundled with firmware 9.2.77. [Hardware notes](docs/keem-bay.md) explain how I verified them. |
 | [Network and API reference](docs/bee-network.md) | See which hosts appeared in logs, what the firmware references and what the local status endpoints report. |
 
 ## Known issue

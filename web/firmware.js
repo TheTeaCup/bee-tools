@@ -6,14 +6,17 @@ function isDeviceInfo(message) {
 }
 
 function firmwareReport(events) {
-  let installed, target, checked, device
+  let installed, target, checked, device, lteReportedAt
   for (const { message, time } of events) {
     if (isDeviceInfo(message)) {
       try {
         const info = JSON.parse(message.slice(message.indexOf('{')))
         if (device && info.deviceId && device !== info.deviceId)
-          installed = target = checked = undefined
+          installed = target = checked = lteReportedAt = undefined
         device = info.deviceId || device
+        if (Object.hasOwn(info, 'isWifiDevice')) {
+          lteReportedAt = info.isWifiDevice === false || info.isWifiDevice === 0 ? time : undefined
+        }
         if (info.dashcam === 'bee' && /^\d+\.\d+\.\d+$/.test(info.api_version))
           installed = info.api_version
       } catch {}
@@ -28,11 +31,11 @@ function firmwareReport(events) {
       checked = time
     }
   }
-  return { installed, target, checked }
+  return { installed, target, checked, lteReportedAt }
 }
 
 function showFirmware(parent, events) {
-  const { installed, target, checked } = firmwareReport(events)
+  const { installed, target, checked, lteReportedAt } = firmwareReport(events)
   const panel = node(parent, 'article', '', 'firmware')
   node(panel, 'h3', 'Bee firmware')
   const versions = node(panel, 'div', '', 'versions')
@@ -55,6 +58,22 @@ function showFirmware(parent, events) {
       )
     node(panel, 'small', 'Checked ' + checked + ' · Package dated ' + target.date)
   } else node(panel, 'small', 'No Bee firmware target found in this archive.')
+  if (lteReportedAt) {
+    const note = node(panel, 'div', '', 'modelNote')
+    node(note, 'b', 'Wi-Fi-only Bee showing up as LTE?')
+    node(
+      note,
+      'p',
+      'At ' +
+        lteReportedAt +
+        ' the Bee reported isWifiDevice = false. That’s expected on LTE models. On a Wi-Fi-only Bee, a capitalization bug can cause the same reading. Upload mode is separate.',
+    )
+    const link = node(note, 'a', 'Read the bug report and check your Bee ↗')
+    link.href = 'https://github.com/TheTeaCup/bee-tools/blob/main/docs/wifi-model.md'
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    node(note, 'small', 'I emailed Hivemapper to report this bug.')
+  }
   buildCatalog(panel, installed)
 }
 function buildCatalog(panel, installed) {

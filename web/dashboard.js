@@ -84,7 +84,7 @@ function showDashboard(root, { events, errors }) {
           : 'The logs don’t contain enough evidence to confirm Wi-Fi uploads.'
   node(note, 'div', explanation)
   const details = node(note, 'details', '')
-  node(details, 'summary', 'How we got these numbers')
+  node(details, 'summary', 'How I got these numbers')
   node(
     details,
     'p',
@@ -110,7 +110,7 @@ function showDashboard(root, { events, errors }) {
   }
   explain(
     'Wi-Fi uploads',
-    'We compare daily byte totals in Wi-Fi mode. Detected requires a recent increase with readings at most two minutes apart. The mode report and increase must both be within two minutes of the last log entry. This cannot verify individual image delivery.' +
+    'I compare daily byte totals in Wi-Fi mode. Detected requires a recent increase with readings at most two minutes apart. The mode report and increase must both be within two minutes of the last log entry. This cannot verify individual image delivery.' +
       (activity
         ? ' The last increase was ' +
           activity.bytes.toLocaleString() +
@@ -136,9 +136,9 @@ function showDashboard(root, { events, errors }) {
           ', the latest inventory listed ' +
           inv.bundles.toLocaleString() +
           (inv.bundles === 1 ? ' verified bundle.' : ' distinct verified bundles.') +
-          ' We count each filename once when its frame count matches the size field. Some frames may be skipped.' +
+          ' I count each filename once when its frame count matches the size field. Some frames may be skipped.' +
           (inv.skipped
-            ? ' This estimate is incomplete. We skipped ' +
+            ? ' This estimate is incomplete. I skipped ' +
               inv.skipped.toLocaleString() +
               ' invalid ' +
               (inv.skipped === 1 ? 'row.' : 'rows.')
@@ -159,7 +159,7 @@ function showDashboard(root, { events, errors }) {
     )
   explain(
     'Connection history',
-    'We read isWiFiHealthy and isInternetHealthy from the camera’s diagnostic reports. The timeline shows the first reading after each change in connection or upload mode. The IP comes from the last Wi-Fi client status and can change.',
+    'I read isWiFiHealthy and isInternetHealthy from the camera’s diagnostic reports. The timeline shows the first reading after each change in connection or upload mode. The IP comes from the last Wi-Fi client status and can change.',
     [
       ['lte-debug-info', 'Health reports'],
       ['/wifiClient/status', 'Wi-Fi status'],
@@ -223,18 +223,4 @@ function showDashboard(root, { events, errors }) {
     for (const c of recent.slice(3)) change(older, c)
   }
   showFirmware(split, events)
-  const info = events.findLast(
-    (e) => isDeviceInfo(e.message) && e.message.includes('"isWifiDevice"'),
-  )
-  if (info && /"isWifiDevice"\s*:\s*(false|0)/.test(info.message)) {
-    const flag = node(split.querySelector('.firmware'), 'details', '')
-    node(flag, 'summary', 'Why might my Bee show LTE?')
-    node(
-      flag,
-      'p',
-      'At ' +
-        info.time +
-        ' the device reported isWifiDevice = false. This may explain an LTE label on a Wi-Fi-only Bee. Upload mode is a separate setting.',
-    )
-  }
 }

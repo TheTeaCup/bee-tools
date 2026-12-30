@@ -13,7 +13,7 @@ Each mention is one HTTP or HTTPS URL in log text. A retry, a repeated log
 line or a URL in a response can add a mention without a successful connection.
 The logs cover an unspecified period and may include older sessions.
 
-| Host | Mentions | What we know |
+| Host | Mentions | What I know |
 | --- | ---: | --- |
 | `api.trybeekeeper.ai` | 5,025 | BeeKeeper API hostname. The tally doesn't identify the operation or whether the plugin is currently active. |
 | `hivemapper.com` | 1,189 | Firmware uses this host for backend API calls and an internet connectivity check. |
@@ -101,7 +101,7 @@ successful commit stage. One 24-hour sample matched the weekly total
 exactly. These counters don't measure how many individual images remain.
 
 **Video playback.** On the tested Bee, a recent MP4 returned HTTP 200,
-`video/mp4` and byte-range support. The owner confirmed playback. The
+`video/mp4` and byte-range support. I confirmed playback. The
 index parses the beginning of each filename as a number, so clips with
 session-based names can have missing or misleading timestamps. A missing
 index entry doesn't prove the footage was deleted.

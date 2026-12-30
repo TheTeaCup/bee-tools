@@ -5,11 +5,13 @@ as LTE because the device marker contained uppercase `NONE`. The firmware
 trims whitespace and checks for lowercase `none` using a case-sensitive
 comparison. The trailing newline was harmless. Capitalization changed the result.
 
-We emailed Hivemapper about this issue.
+I emailed Hivemapper to report this bug.
 
-## What we verified
+— Hunter ([@TheTeaCup](https://github.com/TheTeaCup))
 
-The owner backed up and verified the original `/data/lte_name` file,
+## What I verified
+
+I backed up and verified the original `/data/lte_name` file,
 then changed only the capitalization on the same camera.
 
 | Observation | Before | After |
@@ -20,8 +22,8 @@ then changed only the capitalization on the same camera.
 | ODC API startup log | Device is LTE dashcam | Device is WiFi dashcam |
 
 The API flag changed immediately. After a reboot the flag stayed true
-and the new startup entry confirmed the Wi-Fi classification. We found
-the same comparison in **9.2.79** during firmware review. We haven't
+and the new startup entry confirmed the Wi-Fi classification. I found
+the same comparison in **9.2.79** during firmware review. I haven't
 tested that version on hardware or verified later releases.
 
 ## Check your Bee without changing it

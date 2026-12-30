@@ -119,3 +119,15 @@ test('a mode change, counter reset or day boundary clears transfer evidence', ()
   ])
     assert.equal(uploadSummary([...active, event]).activity, null)
 })
+
+test('LTE notice follows the latest hardware flag for the current camera only', () => {
+  const info = (time, body) => response(time, '/api/1/info', body)
+  const lte = info('09:00:00', { deviceId: 'a', isWifiDevice: false, uploadMode: 'wifi' })
+  assert.equal(firmwareReport([lte]).lteReportedAt, lte.time)
+  const zero = info('09:00:02', { isWifiDevice: 0 })
+  assert.equal(firmwareReport([zero]).lteReportedAt, zero.time)
+  for (const body of [{ isWifiDevice: true }, { deviceId: 'b' }]) {
+    assert.equal(firmwareReport([lte, info('09:01:00', body)]).lteReportedAt, undefined)
+  }
+  assert.equal(firmwareReport([info('09:02:00', { uploadMode: 'lte' })]).lteReportedAt, undefined)
+})

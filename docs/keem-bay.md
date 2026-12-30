@@ -9,7 +9,7 @@ from the CPU that runs the operating system and network services.
 
 ## [Explore the sensors and models](https://bee-tools.teacup.workers.dev/hardware)
 
-On the Wi-Fi Bee we tested, the Linux device tree reported board
+On the Wi-Fi Bee I tested, the Linux device tree reported board
 `DR4602C-HM_R0M0E0` and compatibility string `intel,keembay-evm`.
 `lscpu` identified four ARM Cortex-A53 cores (700–1400 MHz). All four
 reported 1.4 GHz under the performance governor at sampling time.
@@ -69,7 +69,7 @@ Redis and a data logger.
 | Video processor | The running Python service handles recording work. Its USB component copies eligible clips into session directories on a mounted drive. |
 | Folder purger | The running service monitors two separate limits. Logs showed 30 GB for internal video and 8 GB for unprocessed mapping data. USB cleanup follows separate rules. |
 | ODC API | A Node.js service exposes the recording index and serves MP4s from internal storage. The [library](../library/README.md) reads these over Wi-Fi. |
-| Mender | The device has paired boot and root partitions, with persistent data on a separate partition. The Mender daemon was running. Its authorization retries alone don't tell us whether app-based updates work. |
+| Mender | The device has paired boot and root partitions, with persistent data on a separate partition. The Mender daemon was running. Its authorization retries alone don't establish whether app-based updates work. |
 
 ## Why the distinction matters
 
