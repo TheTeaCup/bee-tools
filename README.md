@@ -43,6 +43,12 @@ invalid UTF-8 and keeps their readable text. Only timestamped entries in
 | [Hardware explorer](https://bee-tools.teacup.workers.dev/hardware) | Explore the three camera sensors and search the AI models bundled with firmware 9.2.77. [Hardware notes](docs/keem-bay.md) explain how we verified them. |
 | [Network and API reference](docs/bee-network.md) | See which hosts appeared in logs, what the firmware references and what the local status endpoints report. |
 
+## Known issue
+
+**Wi-Fi-only Bee showing up as LTE?** On one Bee running 9.2.77, the ODC
+API expected lowercase `none` and read uppercase `NONE`. The Bee still
+reported Wi-Fi upload mode. [See the evidence and how to check your Bee](docs/wifi-model.md).
+
 ## Privacy
 
 The hosted site serves static files. Cloudflare receives normal page requests.
