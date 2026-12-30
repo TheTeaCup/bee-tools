@@ -1,44 +1,66 @@
 # Bee Tools
 
-[Hardware explorer](https://bee-tools.teacup.workers.dev/hardware) · [Video library](library/README.md) · [Inside the Bee and Keem Bay](docs/keem-bay.md)
+[Open Bee Tools](https://bee-tools.teacup.workers.dev) · [Hardware explorer](https://bee-tools.teacup.workers.dev/hardware) · [Video library](library/README.md) · [Self-host or deploy a fork](DEPLOY.md)
 
-[Open Bee Tools](https://bee-tools.teacup.workers.dev) · [Deployment runs](https://github.com/TheTeaCup/bee-tools/actions/workflows/deploy.yml)
+Bee Tools is an independent set of tools for Bee Maps dashcam owners. Check
+whether uploads were progressing, investigate connection problems, or watch
+recordings on your own network. No account is needed.
 
-An independent browser-based viewer for Bee Maps dashcam archives. Open a
-.logs or .zip file to check connectivity, estimate the image backlog, inspect
-firmware versions and search events. The sample uses fictional data.
+## Read a log on your phone or computer
 
-[Bee network and local API reference](docs/bee-network.md) lists hosts seen
-in camera and app logs, explains what the evidence shows, and covers local
-upload statistics and recording playback.
+1. Export a log archive from the Bee Maps app and save it to your device.
+2. Open [Bee Tools](https://bee-tools.teacup.workers.dev) and choose **Open my logs**.
+   Select the original `.logs` or `.zip` file. No renaming or extraction is needed.
+3. Review the dashboard. Open **How we got these numbers** to jump to the
+   supporting entries, or search **Events**, **Errors** and **Files**.
+
+Don't have an archive handy? **Try sample report** uses fictional data.
+
+### What the numbers mean
+
+- **Wi-Fi uploads** compares daily byte counters in Wi-Fi mode. A recent
+  increase suggests data moved. A gap over two minutes can make the result
+  unconfirmed. The clock is the latest log entry, so an old export cannot
+  tell you what your camera is doing now.
+- **Image backlog** uses a reported image count or estimates frames from
+  distinct, validated bundles. A partial estimate excludes invalid rows.
+  An empty inventory alone doesn't prove there are zero images waiting.
+- **Errors** counts tagged events, including retries. Search Events for
+  problems logged under other tags.
+- **Firmware** compares the installed version with the target recorded by
+  the app. A newer package in the catalog may not be offered to your Bee.
+
+Archives are limited to 30 MB. The reader processes up to 200 matching
+`.log` and `.txt` files totaling 60 MB uncompressed. It flags files with
+invalid UTF-8 and keeps their readable text. Only timestamped entries in
+`.log` files become events.
+
+## Explore your camera
+
+| Tool | What you can do |
+| --- | --- |
+| [Local video library](library/README.md) | Browse internal clips by date, play them in sequence and save a copy. Requires a computer with Node.js and network access to your Bee. Phone access is optional. |
+| [Hardware explorer](https://bee-tools.teacup.workers.dev/hardware) | Explore the three camera sensors and search the AI models bundled with firmware 9.2.77. [Hardware notes](docs/keem-bay.md) explain how we verified them. |
+| [Network and API reference](docs/bee-network.md) | See which hosts appeared in logs, what the firmware references and what the local status endpoints report. |
 
 ## Privacy
 
-The browser reads logs in memory using the bundled fflate 0.8.2 library
-([license](web/LICENSE)). No server-side parser or upload endpoint is needed.
-Use trusted archives only. Keep logs, firmware, credentials and extracted files
-outside web/ and Git. Check staged files before pushing to this public repo.
+The hosted site serves static files. Cloudflare receives normal page requests.
+Your browser opens the log archive in memory using [fflate](web/LICENSE).
+The analyzer never uploads your archive or contacts your camera. You can
+disconnect from the internet after loading the page to check this yourself.
 
-## Local preview
+The video player runs separately on your computer and streams from your
+camera over local HTTP. Use a trusted network. Keep raw logs, screenshots
+with locations, signed links, device IDs and recordings out of public issues.
 
-With Node.js and npm installed, run this from the project root.
+## Help improve Bee Tools
 
-    npx --yes wrangler@4.177.0 dev
+[Report an issue](https://github.com/TheTeaCup/bee-tools/issues) with the
+affected tool, expected result and what happened. For parser bugs, a few
+fictional log lines that reproduce the problem are ideal.
 
-Open the local URL printed by Wrangler. The static site needs no compilation.
+For local development, tests, static hosting or your own Cloudflare Worker,
+see [DEPLOY.md](DEPLOY.md).
 
-## Continuous deployment
-
-[GitHub Actions](.github/workflows/deploy.yml) checks the static file list and
-JavaScript syntax, runs a Wrangler dry run and deploys web/ to the existing
-bee-tools Worker on every push to main. A manual run on main is also available.
-
-Set these repository secrets under Settings → Secrets and variables → Actions.
-
-- CLOUDFLARE_ACCOUNT_ID holds the target account ID.
-- CLOUDFLARE_API_TOKEN holds a scoped Workers deployment token. See
-  [Cloudflare’s setup guide](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/).
-
-Review changes to workflow files carefully. New public assets must also be
-added to the workflow allowlist. Run ./refresh-builds.ps1 in PowerShell to
-update the bundled firmware catalog before committing it.
+Bee Tools is a community project unaffiliated with Bee Maps or Hivemapper.
