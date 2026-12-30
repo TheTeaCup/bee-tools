@@ -113,15 +113,16 @@
     </section>
     <section id="viewer" hidden>
       <div class="toolbar reportHead">
-        <h2>Bee dashboard</h2>
+        <h2 tabindex="-1">Bee dashboard</h2>
         <button id="close">Close report ×</button>
       </div>
       <div id="name"></div>
       <div id="stats"></div>
+      <div id="encodingWarning" role="status" hidden></div>
       <div id="health"></div>
       <div class="toolbar logHead">
         <h2>Log explorer</h2>
-        <div class="toolbar" id="tabs">
+        <div class="toolbar" id="tabs" role="group" aria-label="Log view">
           <button>Events</button><button>Errors</button><button>Files</button>
         </div>
       </div>
@@ -133,7 +134,8 @@
           aria-label="Search logs"
         /><select aria-label="Filter by tag" id="tag"></select>
       </div>
-      <div id="rows"></div>
+      <small id="results" role="status" aria-atomic="true"></small>
+      <div id="rows" role="region" aria-label="Log results" tabindex="0"></div>
       <button id="more">Show more</button>
     </section>
     <section id="resources">

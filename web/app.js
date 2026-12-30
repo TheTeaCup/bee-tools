@@ -19,6 +19,14 @@ function display(result, name, sample = false) {
   $('notice').textContent = ''
   $('name').textContent = name
   const { events, sources } = data
+  const damaged = sources.filter((source) => source.damaged).length
+  $('encodingWarning').hidden = !damaged
+  $('encodingWarning').textContent = damaged
+    ? 'Invalid text in ' +
+      damaged +
+      (damaged === 1 ? ' file.' : ' files.') +
+      ' Unreadable bytes were replaced with �. Some entries may be incomplete. Check the marked files in Files.'
+    : ''
   data.errors = events.filter((e) => e.tag.toLowerCase() === 'error')
   $('stats').textContent =
     events.length.toLocaleString() +
@@ -33,14 +41,20 @@ function display(result, name, sample = false) {
     $('tag').add(new Option(tag, tag))
   showDashboard($('health'), data)
   switchTab(0)
+  document.querySelector('.reportHead h2').focus({ preventScroll: true })
   window.scrollTo(0, 0)
 }
 function switchTab(index) {
   tab = index
-  buttons.forEach((b, i) => (b.className = i === tab ? 'active' : ''))
+  clearTimeout(timer)
+  buttons.forEach((b, i) => {
+    b.classList.toggle('active', i === tab)
+    b.setAttribute('aria-pressed', String(i === tab))
+  })
   $('query').value = $('tag').value = ''
   $('tag').hidden = tab !== 0
   $('query').placeholder = tab === 2 ? 'Search filenames' : 'Search messages and JSON'
+  $('query').setAttribute('aria-label', $('query').placeholder)
   filter()
 }
 function filter() {
@@ -53,11 +67,6 @@ function filter() {
   )
   $('rows').replaceChildren()
   $('rows').scrollTop = 0
-  node(
-    $('rows'),
-    'small',
-    list.length.toLocaleString() + ' results' + (tab === 1 ? ' · Tagged errors only' : ''),
-  )
   if (tab === 1) {
     const counts = new Map()
     for (const e of list) {
@@ -82,7 +91,7 @@ function more() {
     node(
       title,
       'small',
-      e.raw === undefined ? e.file : e.time + ' · ' + e.tag,
+      e.raw === undefined ? e.file + (e.damaged ? ' · Invalid text' : '') : e.time + ' · ' + e.tag,
       e.tag === 'error' ? 'error' : '',
     )
     if (e.message) node(title, 'div', e.message.slice(0, 150).split('\n')[0])
@@ -105,9 +114,19 @@ function more() {
     }
   }
   $('more').hidden = end === list.length
+  $('results').textContent =
+    'Showing ' +
+    end.toLocaleString() +
+    ' of ' +
+    list.length.toLocaleString() +
+    (tab === 1 ? ' tagged errors' : tab === 2 ? ' files' : ' events')
 }
 buttons.forEach((button, i) => (button.onclick = () => switchTab(i)))
-$('more').onclick = more
+$('more').onclick = () => {
+  const previous = $('rows').lastElementChild
+  more()
+  previous?.nextElementSibling?.querySelector('summary')?.focus()
+}
 $('query').oninput = () => {
   clearTimeout(timer)
   timer = setTimeout(filter, 200)

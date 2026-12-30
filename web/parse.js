@@ -1,10 +1,28 @@
+// Match the response header only. Never infer an endpoint from JSON content.
+function logEndpoint(message) {
+  const match =
+    /^(?:API call json|Parsed JSON) response for (?:https?:\/\/[^/\s]+)?(?:\/api\/1)?\/(info|metadata\/all|upload-stats\/\d+|lte-debug-info|config\/uploadMode|wifiClient\/status)(?=[:\s])/i.exec(
+      message,
+    )
+  return match?.[1].toLowerCase()
+}
+
 function parseFiles(files) {
   const events = [],
     sources = []
   const decoder = new TextDecoder('utf-8', { fatal: true })
   for (const [file, bytes] of Object.entries(files)) {
-    const text = decoder.decode(bytes).replace(/\r\n?/g, '\n')
-    sources.push({ file, text })
+    let text,
+      damaged = false
+    try {
+      text = decoder.decode(bytes)
+    } catch (error) {
+      if (!(error instanceof TypeError)) throw error
+      text = new TextDecoder().decode(bytes)
+      damaged = true
+    }
+    text = text.replace(/\r\n?/g, '\n')
+    sources.push({ file, text, damaged })
     if (!/\.log$/i.test(file)) continue
     const header = /^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3}) (\S+) (?:\[([^\]\n]+)\] )?/gm
     let prev,
@@ -41,4 +59,4 @@ function readZip(bytes, zip) {
   })
   return parseFiles(files)
 }
-if (typeof module !== 'undefined') module.exports = { readZip }
+if (typeof module !== 'undefined') module.exports = { readZip, logEndpoint }

@@ -4,7 +4,7 @@ function showDashboard(root, { events, errors }) {
   const changes = []
   let network
   for (const { message, time } of events) {
-    if (!message.includes('lte-debug-info') || !message.includes('"isWiFiHealthy"')) continue
+    if (logEndpoint(message) !== 'lte-debug-info' || !message.includes('"isWiFiHealthy"')) continue
     let status
     try {
       status = JSON.parse(message.slice(message.indexOf('{')))
@@ -41,10 +41,14 @@ function showDashboard(root, { events, errors }) {
   const estimate = inv && (!queues.images || inv.time > queues.images.time)
   card(
     2,
-    estimate ? 'Est. backlog' : 'Waiting',
+    estimate ? (inv.skipped ? 'Partial estimate' : 'Est. backlog') : 'Waiting',
     estimate ? inv.frames.toLocaleString() : (queues.images?.count.toLocaleString() ?? 'Unknown'),
     estimate
-      ? 'Frames in ' + inv.bundles.toLocaleString() + ' bundles'
+      ? inv.skipped
+        ? 'Frames counted · ' +
+          inv.skipped.toLocaleString() +
+          (inv.skipped === 1 ? ' row skipped' : ' rows skipped')
+        : 'Frames in ' + inv.bundles.toLocaleString() + (inv.bundles === 1 ? ' bundle' : ' bundles')
       : queues.images
         ? 'Images reported'
         : 'No image count',
@@ -106,7 +110,7 @@ function showDashboard(root, { events, errors }) {
   }
   explain(
     'Wi-Fi uploads',
-    'We compare daily byte totals for the log date while the camera reports Wi-Fi mode. An increase between readings up to two minutes apart suggests data transfer. It cannot verify individual image delivery.' +
+    'We compare daily byte totals in Wi-Fi mode. Detected requires a recent increase with readings at most two minutes apart. The mode report and increase must both be within two minutes of the last log entry. This cannot verify individual image delivery.' +
       (activity
         ? ' The last increase was ' +
           activity.bytes.toLocaleString() +
@@ -123,7 +127,7 @@ function showDashboard(root, { events, errors }) {
       ['"uploadMode"', 'Upload mode'],
     ],
   )
-  const inventoryLabel = inv?.event.message.split('/metadata/all')[0]
+  const inventoryLabel = inv?.event.message.match(/^.*?\/metadata\/all/i)?.[0]
   explain(
     'Image backlog',
     estimate
@@ -131,12 +135,19 @@ function showDashboard(root, { events, errors }) {
           inv.time +
           ', the latest inventory listed ' +
           inv.bundles.toLocaleString() +
-          ' distinct bundles. We add the frame count in each filename after checking it against the size field. Repeated inventory reports are never added together. Some frames may be skipped.'
+          (inv.bundles === 1 ? ' verified bundle.' : ' distinct verified bundles.') +
+          ' We count each filename once when its frame count matches the size field. Some frames may be skipped.' +
+          (inv.skipped
+            ? ' This estimate is incomplete. We skipped ' +
+              inv.skipped.toLocaleString() +
+              ' invalid ' +
+              (inv.skipped === 1 ? 'row.' : 'rows.')
+            : '')
       : queues.images
         ? 'The camera reported a count directly at ' + queues.images.time + '.'
         : 'No usable frame inventory or explicit image count was found. Pending network requests and videos are counted separately.',
     [
-      [(inventoryLabel || '') + '/metadata/all', 'Bundle inventories'],
+      [inventoryLabel || '/metadata/all', 'Bundle inventories'],
       ['images to upload', 'Image counts'],
     ],
   )
@@ -174,7 +185,8 @@ function showDashboard(root, { events, errors }) {
   if (network) node(timeline, 'small', 'Last check · ' + network.time.slice(0, 19))
   else node(timeline, 'small', 'No connection checks found in this archive.')
   const poll = events.findLast(
-    (e) => e.message.includes('/wifiClient/status') && e.message.includes('"wifiClientStatus"'),
+    (e) =>
+      logEndpoint(e.message) === 'wificlient/status' && e.message.includes('"wifiClientStatus"'),
   )
   if (poll) {
     try {

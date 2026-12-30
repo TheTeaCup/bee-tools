@@ -1,5 +1,8 @@
+const firmwareEndpoint =
+  typeof module === 'undefined' ? logEndpoint : require('./parse.js').logEndpoint
+
 function isDeviceInfo(message) {
-  return /^(?:API call json|Parsed JSON) response for \/api\/1\/info(?=[:\s])/.test(message)
+  return firmwareEndpoint(message) === 'info'
 }
 
 function firmwareReport(events) {

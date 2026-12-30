@@ -1,3 +1,17 @@
+:focus-visible {
+  outline: 3px solid var(--link, #226454);
+  outline-offset: 3px;
+}
+#rows :focus-visible {
+  outline-offset: -3px;
+}
+#encodingWarning {
+  background: var(--amber-bg, #fff0cb);
+  color: var(--amber-text, #673d0d);
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+}
 .hardwareLink {
   padding: 20px;
   border-radius: 18px;
