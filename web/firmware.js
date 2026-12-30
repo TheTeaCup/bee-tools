@@ -1,7 +1,11 @@
+function isDeviceInfo(message) {
+  return /^(?:API call json|Parsed JSON) response for \/api\/1\/info(?=[:\s])/.test(message)
+}
+
 function firmwareReport(events) {
   let installed, target, checked, device
   for (const { message, time } of events) {
-    if (message.startsWith('Parsed JSON response for /api/1/info')) {
+    if (isDeviceInfo(message)) {
       try {
         const info = JSON.parse(message.slice(message.indexOf('{')))
         if (device && info.deviceId && device !== info.deviceId)

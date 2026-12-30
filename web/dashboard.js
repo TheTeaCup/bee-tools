@@ -123,11 +123,7 @@ function showDashboard(root, { events, errors }) {
       ['"uploadMode"', 'Upload mode'],
     ],
   )
-  const inventoryLabel =
-    inv &&
-    events
-      .findLast((e) => e.time === inv.time && e.message.includes('/metadata/all'))
-      ?.message.split('/metadata/all')[0]
+  const inventoryLabel = inv?.event.message.split('/metadata/all')[0]
   explain(
     'Image backlog',
     estimate
@@ -216,9 +212,7 @@ function showDashboard(root, { events, errors }) {
   }
   showFirmware(split, events)
   const info = events.findLast(
-    (e) =>
-      /^Parsed JSON response for \/api\/1\/info/.test(e.message) &&
-      e.message.includes('"isWifiDevice"'),
+    (e) => isDeviceInfo(e.message) && e.message.includes('"isWifiDevice"'),
   )
   if (info && /"isWifiDevice"\s*:\s*(false|0)/.test(info.message)) {
     const flag = node(split.querySelector('.firmware'), 'details', '')

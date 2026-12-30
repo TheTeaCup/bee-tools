@@ -10,10 +10,10 @@ function parseFiles(files) {
     let prev,
       start = 0
     function add(end) {
+      if (!prev) return
       const raw = text.slice(start, end).replace(/\n$/, '')
-      if (!prev && !raw) return
-      const message = raw.slice(prev?.[0].length || 0)
-      events.push({ file, time: prev?.[1] || '', tag: prev?.[3] || 'Untagged', raw, message })
+      const message = raw.slice(prev[0].length)
+      events.push({ file, time: prev[1], tag: prev[3] || 'Untagged', raw, message })
     }
     for (const match of text.matchAll(header)) {
       add(match.index)

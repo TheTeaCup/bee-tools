@@ -30,6 +30,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          node --test tests/logs.test.cjs
           for file in web/*.js web/umd/*.js; do node --check "$file"; done
           test -s web/index.html
           if find web -type l -print -quit | grep -q .; then

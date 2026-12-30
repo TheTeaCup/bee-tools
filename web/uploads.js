@@ -2,7 +2,8 @@
 function uploadSummary(events) {
   const result = { mode: null, activity: null, queues: {}, stats: null }
   let previous, lastReport, device
-  for (const { message, time } of events) {
+  for (const event of events) {
+    const { message, time } = event
     if (/^(?:API call json|Parsed JSON) response for .*\/metadata\/all[:\s]/.test(message)) {
       // Count distinct files in one snapshot. Repeated polls include the same files.
       const queues = result.queues
@@ -25,7 +26,8 @@ function uploadSummary(events) {
         if (!names.has(row.path)) frames += row.size
         names.add(row.path)
       }
-      if (Number.isSafeInteger(frames)) queues.inventory = { time, frames, bundles: names.size }
+      if (Number.isSafeInteger(frames))
+        queues.inventory = { time, frames, bundles: names.size, event }
       continue
     }
     const count = message.match(/^Found (\d+) (images?|videos?) to upload on dashcam\b/i)
