@@ -13,11 +13,17 @@
     <header>
       <nav>
         <strong><span class="badge">▶</span> Bee Tools</strong>
-        <select id="theme" aria-label="Theme">
-          <option value="system">System</option>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-        </select>
+        <label class="themePicker" title="Color theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z" />
+          </svg>
+          <select id="theme" aria-label="Color theme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
       </nav>
     </header>
     <main>

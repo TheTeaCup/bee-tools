@@ -4,6 +4,13 @@
 main {
   width: min(94%, 1060px);
 }
+nav .themePicker svg {
+  display: block;
+  height: 18px;
+}
+nav #theme {
+  padding-left: 32px;
+}
 h1 {
   font-size: clamp(28px, 4vw, 44px);
   line-height: 1.2;
