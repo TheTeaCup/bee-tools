@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
 
 concurrency:
@@ -23,8 +24,10 @@ jobs:
         shell: pwsh
         run: ./refresh-builds.ps1
 
-      - name: Commit catalog changes
+      - name: Commit catalog changes and deploy
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if git diff --quiet -- web/builds.js; then
@@ -36,3 +39,4 @@ jobs:
           git add -- web/builds.js
           git commit -m "Update Bee firmware catalog"
           git push
+          gh workflow run deploy.yml --ref main
