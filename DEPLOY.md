@@ -68,7 +68,7 @@ Use the URL printed by Wrangler. For a manual-only fork, disable the
    repository secrets. Use your own Cloudflare account ID for
    `CLOUDFLARE_ACCOUNT_ID` and a token scoped to deploying Workers in that
    account for `CLOUDFLARE_API_TOKEN`. See [Cloudflare’s GitHub Actions
-   guide](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/).
+guide](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/).
    Never commit either value.
 3. Go to **Actions → Deploy Bee Tools → Run workflow**, select `main` and
    run it. Future pushes to `main` trigger the same workflow. The deploy job
@@ -79,12 +79,15 @@ Use the URL printed by Wrangler. For a manual-only fork, disable the
 
 ## Maintaining a deployment
 
-The workflow runs the parser regression tests, checks JavaScript syntax,
-rejects symlinks and unexpected public files, and performs a Wrangler dry
-run before deployment. Review any new public asset before updating the
-allowlist. Keep the Wrangler version in these examples aligned with the workflow.
+The **Update Bee firmware catalog** workflow refreshes the optional catalog
+every 12 hours and can also be started from the Actions tab. It fetches package
+metadata and commits `web/builds.js` only when the catalog changes; that update
+then dispatches the deployment workflow. To refresh the catalog locally, run
+`./refresh-builds.ps1` in PowerShell from the repository root and review the
+diff in `web/builds.js`. Hosting the site does not require downloading camera
+firmware.
 
-To refresh the optional firmware catalog, run `./refresh-builds.ps1` in
-PowerShell from the repository root and review the diff in `web/builds.js`.
-The script fetches package metadata. Hosting the site does not require
-downloading camera firmware.
+The deployment workflow runs the parser regression tests, checks JavaScript
+syntax, rejects symlinks and unexpected public files, and performs a Wrangler
+dry run before deployment. Review any new public asset before updating the
+allowlist. Keep the Wrangler version in these examples aligned with the workflow.
