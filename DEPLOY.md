@@ -68,7 +68,7 @@ Use the URL printed by Wrangler. For a manual-only fork, disable the
    repository secrets. Use your own Cloudflare account ID for
    `CLOUDFLARE_ACCOUNT_ID` and a token scoped to deploying Workers in that
    account for `CLOUDFLARE_API_TOKEN`. See [Cloudflare’s GitHub Actions
-guide](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/).
+   guide](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/).
    Never commit either value.
 3. Go to **Actions → Deploy Bee Tools → Run workflow**, select `main` and
    run it. Future pushes to `main` trigger the same workflow. The deploy job
