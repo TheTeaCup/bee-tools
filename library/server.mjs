@@ -65,7 +65,8 @@ function start(host, prefix) {
         try {
           const r = await fetch(origin + '/api/1/recordings/video/query-by-timestamp-ms', {
             redirect: 'error',
-            signal: AbortSignal.timeout(12000),
+            // Large camera indexes can take more than 15 seconds to return.
+            signal: AbortSignal.timeout(45000),
           })
           if (!r.ok) return fail(502)
           const data = await r.json()
